@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaabi Cash & Tasshilat Aarab — Martil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link" data-i18n="skip">Aller au contenu</a>
+
+<!-- Persistent warning banner -->
+<div class="warning-banner" id="warningBanner">
+  <span class="icon">⚠️</span>
+  <span id="warningText"></span>
+  <button class="close-banner" id="closeBanner" aria-label="Fermer">✕</button>
+</div>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#main" class="logo">
+      <span class="mark">🙂</span>
+      <span>
+        Chaabi Cash
+        <small>&amp; Tasshilat Aarab</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#branches" data-i18n="nav.branches">Agences</a>
+      <a href="#faq" data-i18n="nav.faq">Questions</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Langue">
+        <button data-lang="ar">ع</button>
+        <button data-lang="fr" class="active">FR</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#branches" class="btn btn-orange btn-sm" data-i18n="hero.cta_secondary">Trouver une agence</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-eyebrow" data-i18n="hero.eyebrow">Réseau Chaabi Cash — Martil</span>
+        <h1>
+          <span data-i18n="hero.title_a">Vos opérations financières,</span><br>
+          <span class="accent" data-i18n="hero.title_b">simples et rapides</span>
+        </h1>
+        <p class="lead" data-i18n="hero.lead">Transfert d'argent, paiement de factures, impôts et bien plus — dans nos agences à Martil.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-orange" data-i18n="hero.cta_primary">Voir nos services</a>
+          <a href="#branches" class="btn btn-outline" style="color:#fff;border-color:#fff" data-i18n="hero.cta_secondary">Trouver une agence</a>
+        </div>
+        <div class="hero-meta">
+          <div>📍 <strong>Martil</strong></div>
+          <div>🕒 <strong data-i18n="hero.hours_value">Lun–Sam 9h–23h · Dim 11h–23h</strong></div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 data-i18n="hero.card_title">Chaabi Cash & Tasshilat Aarab</h3>
+        <p class="small" data-i18n="hero.card_sub">Agence principale — Martil</p>
+
+        <div class="row">
+          <span class="ic">📍</span>
+          <span class="txt"><strong data-i18n="hero.address_label">Adresse</strong><span>AV. ALOUROUBA, Martil</span></span>
+        </div>
+        <div class="row">
+          <span class="ic">📞</span>
+          <span class="txt"><strong data-i18n="hero.phone_label">Téléphone</strong><span><a href="tel:0616957589">06 16 95 75 89</a></span></span>
+        </div>
+        <div class="row">
+          <span class="ic">✉️</span>
+          <span class="txt"><strong data-i18n="hero.email_label">Email</strong><span><a href="mailto:chaabicashaarab@gmail.com">chaabicashaarab@gmail.com</a></span></span>
+        </div>
+        <div class="row">
+          <span class="ic">🕒</span>
+          <span class="txt"><strong data-i18n="hero.hours_label">Horaires</strong><span data-i18n="hero.hours_value">Lun–Sam 9h–23h · Dim 11h–23h</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="bg-tint">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="services.eyebrow">Nos services</span>
+        <h2 data-i18n="services.title">Une agence, des dizaines de services</h2>
+        <p data-i18n="services.lead">Transferts d'argent, paiement de factures, impôts, téléphonie et plus encore.</p>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs"></div>
+      <div class="services-grid" id="servicesGrid"></div>
+      <p class="services-note" data-i18n="services.note">Certains services supplémentaires sont disponibles en agence — n'hésitez pas à demander sur place.</p>
+    </div>
+  </section>
+
+  <!-- Branches -->
+  <section id="branches">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-i18n="branches.eyebrow">Nos agences</span>
+        <h2 data-i18n="branches.title">Retrouvez-nous à Martil</h2>
+        <p data-i18n="branches.lead">Une agence principale et plusieurs points de service dans la ville.</p>
+      </div>
+
+      <div class="branches-layout">
+        <div class="branches-map-wrap">
+          <div id="branchesMap"></div>
+          <p class="map-hint" data-i18n="branches.map_hint">Cliquez sur une agence pour la localiser sur la carte.</p>
+        </div>
+        <div class="branches-grid" id="branchesGrid"></div>
+      </div>
+
+      <div class="contact-strip" id="contact">
+        <div class="item">
+          <span class="ic">📞</span>
+          <span><strong data-i18n="contact_strip.phone">Téléphone</strong><a href="tel:0616957589">06 16 95 75 89</a></span>
+        </div>
+        <div class="item">
+          <span class="ic">✉️</span>
+          <span><strong data-i18n="contact_strip.email">Email</strong><a href="mailto:chaabicashaarab@gmail.com">chaabicashaarab@gmail.com</a></span>
+        </div>
+        <div class="item">
+          <span class="ic">📍</span>
+          <span><strong data-i18n="contact_strip.address">Adresse</strong><span>AV. ALOUROUBA, Martil</span></span>
+        </div>
+        <div class="item">
+          <span class="ic">🕒</span>
+          <span><strong data-i18n="contact_strip.hours">Horaires</strong><span data-i18n="hero.hours_value">Lun–Sam 9h–23h · Dim 11h–23h</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="logo"><span class="mark" style="width:28px;height:28px;font-size:0.9rem">🙂</span> Chaabi Cash</div>
+      <p data-i18n="footer.tagline">Réseau Chaabi Cash — filiale M2T, groupe Banque Populaire.</p>
+    </div>
+    <div>© 2026 Chaabi Cash & Tasshilat Aarab — Martil. <span data-i18n="footer.rights">Tous droits réservés.</span></div>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<button class="chat-toggle" id="chatToggle" aria-label="Chatbot">💬</button>
+<div class="chat-window" id="chatWindow" role="dialog" aria-label="Chatbot">
+  <div class="chat-header">
+    <span class="mark">🙂</span>
+    <div>
+      <strong id="chatTitle" data-i18n="chatbot.title">Assistant Chaabi Cash</strong>
+      <span id="chatSubtitle" data-i18n="chatbot.subtitle">Réponses rapides</span>
+    </div>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-questions" id="chatQuestions"></div>
+  <div class="chat-footnote" id="chatFootnote" data-i18n="chatbot.footnote">Pour les demandes importantes, merci de vous présenter en agence.</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/translations.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
